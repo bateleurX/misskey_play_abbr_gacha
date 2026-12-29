@@ -1,0 +1,81 @@
+/// @ 0.19.0
+
+let TITLE = "ポラリスコード"
+let CHARS = ["ポ", "ラ", "リ", "ス", "コ", "ー", "ド"]
+let HASHTAG = "#ポラリスコード略称ガチャ"
+
+var charCount = 2
+
+// 順序を保ったまま n 文字を選ぶ（全組み合わせが等確率）
+@makeAbbreviation(n) {
+  var result = ""
+  var need = n
+  for (let i, CHARS.len) {
+    let remaining = CHARS.len - i
+    if (need > 0 && Math:rnd(0, (remaining - 1)) < need) {
+      result = `{result}{CHARS[i]}`
+      need -= 1
+    }
+  }
+  return result
+}
+
+@makeMessage(abbr) {
+  return `あなた向けの{TITLE}の略称は「{abbr}」です！`
+}
+
+@lengthItems() {
+  var items = []
+  for (let i, CHARS.len) {
+    let v = i + 1
+    items.push({ text: `{v}`, value: `{v}` })
+  }
+  return items
+}
+
+let resultArea = Ui:C:container({
+  align: "center"
+  children: []
+}, "resultArea")
+
+@roll() {
+  let abbr = makeAbbreviation(charCount)
+  let message = makeMessage(abbr)
+  resultArea.update({
+    children: [
+      Ui:C:mfm({ text: message, bold: true })
+      Ui:C:postFormButton({
+        text: "投稿する"
+        primary: true
+        rounded: true
+        form: {
+          text: `{message}{Str:lf}{HASHTAG}{Str:lf}{THIS_URL}`
+        }
+      })
+    ]
+  })
+}
+
+Ui:render([
+  Ui:C:container({
+    align: "center"
+    children: [
+      Ui:C:text({ text: `{TITLE}略称ガチャ`, size: 1.5, bold: true })
+      Ui:C:select({
+        label: "略称の文字数"
+        items: lengthItems()
+        default: `{charCount}`
+        onChange: @(value) {
+          charCount = value.to_num()
+        }
+      })
+      Ui:C:button({
+        text: "ガチャを回す"
+        primary: true
+        rounded: true
+        onClick: roll
+      })
+    ]
+  })
+  resultArea
+])
