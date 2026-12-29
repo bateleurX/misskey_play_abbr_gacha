@@ -16,3 +16,8 @@
 ## 参考
 [AiScript リファレンス](https://aiscript-dev.github.io/ja/)
 [AiScript Misskey拡張API リファレンス](https://misskey-hub.net/ja/docs/for-developers/plugin/plugin-api-reference/)
+
+## ライセンス
+このプロジェクトは [GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0-only）の下で提供されています。
+
+Copyright (C) 2026 bateleurX
